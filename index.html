@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IPA Vowel Quiz</title>
     <style>
-        /* スタイル部分は変更なし */
         body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; background: #f0f2f5; }
         .container { max-width: 600px; width: 100%; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-top: 50px; text-align: center; }
         .audio-section { margin: 30px 0; }
@@ -211,15 +210,23 @@ correct: " ɤ",
 others: [" o", " o̞", " ɤ̞"]
 }
 ];
-    // ユーザーがボタンを押した時に呼ばれる
+    
+    function shuffle(array) {
+        for (let i = array.length -1; i>0; i--){
+            const j = Math.floor(Math.random() * (i+1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+    
     function startQuiz() {
-        // iPhone用のアンロック処理
+        
+        shuffle(quizData);
+
         audio.play().then(() => {
             audio.pause();
             audio.currentTime = 0;
         }).catch(e => console.log("Audio unlock:", e));
 
-        // 画面切り替え
         document.getElementById('start-screen').style.display = 'none';
         document.getElementById('quiz-ui').style.display = 'block';
         
